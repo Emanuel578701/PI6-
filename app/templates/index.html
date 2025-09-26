@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center">
+        <h1 class="mb-4">Sistema de Doações</h1>
+        <p class="lead">Controle de doações e transparência para o Asilo de Mendigos de Pelotas</p>
+        
+        <div class="row mt-5">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Transparência</h5>
+                        <p class="card-text">Acompanhe as campanhas ativas e os valores arrecadados</p>
+                        <a href="/transparencia" class="btn btn-outline-primary">Visualizar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Área Restrita</h5>
+                        <p class="card-text">Acesso para administradores e colaboradores</p>
+                        <a href="/login" class="btn btn-outline-secondary">Fazer Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Como Ajudar</h5>
+                        <p class="card-text">Informações sobre doações e formas de contribuir</p>
+                        <a href="/como-ajudar" class="btn btn-outline-success">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

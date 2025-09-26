@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1>Minhas Doacoes</h1>
+                <p class="lead mb-0">Ola, <strong>{{ session.donor_name }}</strong>!</p>
+                <small class="text-muted">Aqui esta seu historico completo de doacoes</small>
+            </div>
+            <div>
+                <a href="{{ url_for('donor_area.donor_logout') }}" class="btn btn-outline-danger">Sair</a>
+            </div>
+        </div>
+
+        {% if donations %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Data</th>
+                        <th>Campanha</th>
+                        <th>Valor</th>
+                        <th>Metodo de Pagamento</th>
+                        <th>Status</th>
+                        <th>Recibo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donation in donations %}
+                    <tr>
+                        <td>{{ donation.donation_date.strftime('%d/%m/%Y') }}</td>
+                        <td>
+                            <strong>{{ donation.campaign.name }}</strong>
+                            <br>
+                            <small class="text-muted">{{ donation.campaign.description[:100] }}{% if donation.campaign.description|length > 100 %}...{% endif %}</small>
+                        </td>
+                        <td>
+                            <span class="fw-bold text-success">R$ {{ "%.2f"|format(donation.amount) }}</span>
+                        </td>
+                        <td>
+                            {% if donation.payment_method == 'pix' %}PIX
+                            {% elif donation.payment_method == 'credit_card' %}Cartao de Credito
+                            {% elif donation.payment_method == 'debit_card' %}Cartao de Debito
+                            {% elif donation.payment_method == 'cash' %}Dinheiro
+                            {% else %}Transferencia Bancaria
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge 
+                                {% if donation.status == 'completed' %}bg-success
+                                {% elif donation.status == 'pending' %}bg-warning
+                                {% else %}bg-danger{% endif %}">
+                                {{ donation.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if donation.receipt_number %}
+                            <a href="{{ url_for('donor_area.donor_receipt', donation_id=donation.id) }}" 
+                               class="btn btn-sm btn-outline-primary" 
+                               target="_blank"
+                               title="Emitir Recibo em PDF">
+                                PDF
+                            </a>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-success">
+                    <div class="card-body text-center">
+                        <h5>Total Doado</h5>
+                        <h3>R$ {{ "%.2f"|format(donor.total_donated) }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-body text-center">
+                        <h5>Doacoes Realizadas</h5>
+                        <h3>{{ donations|length }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-info">
+                    <div class="card-body text-center">
+                        <h5>Campanhas Apoiadas</h5>
+                        <h3>{{ donations|map(attribute='campaign_id')|unique|list|length }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="alert alert-info text-center">
+            <h4>Nenhuma doacao encontrada</h4>
+            <p>Voce ainda nao realizou nenhuma doacao ou suas doacoes estao em processamento.</p>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Conhecer as Campanhas</a>
+        </div>
+        {% endif %}
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5>Informacoes Importantes</h5>
+                <ul>
+                    <li>Os recibos sao validos para declaracao de Imposto de Renda</li>
+                    <li>Guarde os comprovantes por pelo menos 5 anos</li>
+                    <li>Em caso de duvidas, entre em contato conosco</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Painel de Transparência</h1>
+        <p class="lead">Acompanhe as campanhas ativas e os valores arrecadados em tempo real</p>
+        
+        {% if campaigns %}
+            <div class="row">
+                {% for campaign in campaigns %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ campaign.name }}</h5>
+                            <p class="card-text">{{ campaign.description }}</p>
+                            
+                            <div class="progress mb-3" style="height: 25px;">
+                                <div class="progress-bar 
+                                    {% if campaign.progress >= 100 %}bg-success
+                                    {% elif campaign.progress >= 50 %}bg-primary
+                                    {% else %}bg-info{% endif %}" 
+                                    sstyle="width: {{ campaign.progress }}%;"
+                                    role="progressbar"
+                                    aria-valuenow="{{ campaign.progress }}"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100">
+                                        {{ "%.0f"|format(campaign.progress) }}%
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mb-2">
+                                <span><strong>Arrecadado:</strong> R$ {{ "%.2f"|format(campaign.current_amount) }}</span>
+                                <span><strong>Meta:</strong> R$ {{ "%.2f"|format(campaign.goal_amount) }}</span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span>Inicio: {{ campaign.start_date.strftime('%d/%m/%Y') }}</span>
+                                <span>Termino: {{ campaign.end_date.strftime('%d/%m/%Y') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <h4>Nenhuma campanha ativa no momento</h4>
+                <p>Em breve teremos novas campanhas de arrecadacao.</p>
+            </div>
+        {% endif %}
+        
+        <div class="mt-5">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Como funciona a transparencia?</h5>
+                    <p class="card-text">
+                        Todos os valores arrecadados sao atualizados em tempo real. 
+                        Cada campanha mostra o progresso em relacao a meta estabelecida.
+                        Os recursos sao destinados exclusivamente para as necessidades do Asilo de Mendigos de Pelotas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

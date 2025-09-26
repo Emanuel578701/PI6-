@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Dashboard Administrativo</h1>
+            <div>
+                <span class="badge bg-success">Logado como: {{ current_user.username }}</span>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm ms-2">Sair</a>
+            </div>
+        </div>
+
+        <!-- Cards de Estatisticas REAIS -->
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Campanhas Ativas</h5>
+                        <h2 class="card-text">{{ active_campaigns_count }}</h2>
+                        <a href="{{ url_for('campaigns.list_campaigns') }}" class="text-white">Ver detalhes</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Arrecadado</h5>
+                        <h2 class="card-text">R$ {{ "%.2f"|format(total_raised) }}</h2>
+                        <a href="{{ url_for('donations.list_donations') }}" class="text-white">Ver relatorio</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="card text-white bg-warning">
+                    <div class="card-body">
+                        <h5 class="card-title">Doadores Cadastrados</h5>
+                        <h2 class="card-text">{{ donors_count }}</h2>
+                        <a href="{{ url_for('donors.list_donors') }}" class="text-white">Gerenciar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">Doacoes Hoje</h5>
+                        <h2 class="card-text">{{ today_donations_count }}</h2>
+                        <a href="{{ url_for('donations.list_donations') }}" class="text-white">Registrar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu de Navegacao -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <h3>Menu de Gestao</h3>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Campanhas</h5>
+                                <p class="card-text">Gerencie campanhas de arrecadacao</p>
+                                <a href="{{ url_for('campaigns.list_campaigns') }}" class="btn btn-primary">Acessar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Doadores</h5>
+                                <p class="card-text">Cadastre e gerencie doadores</p>
+                                <a href="{{ url_for('donors.list_donors') }}" class="btn btn-success">Acessar</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Doacoes</h5>
+                                <p class="card-text">Registre e acompanhe doacoes</p>
+                                <a href="{{ url_for('donations.list_donations') }}" class="btn btn-warning">Acessar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ultimas Doacoes -->
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Ultimas Doacoes</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if recent_donations %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Doador</th>
+                                        <th>Campanha</th>
+                                        <th>Valor</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for donation in recent_donations %}
+                                    <tr>
+                                        <td>{{ donation.donation_date.strftime('%d/%m/%Y') }}</td>
+                                        <td>{{ donation.donor.name }}</td>
+                                        <td>{{ donation.campaign.name }}</td>
+                                        <td class="text-success fw-bold">R$ {{ "%.2f"|format(donation.amount) }}</td>
+                                        <td>
+                                            <span class="badge {% if donation.status == 'completed' %}bg-success{% else %}bg-warning{% endif %}">
+                                                {{ donation.status }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted text-center">Nenhuma doacao registrada ainda.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

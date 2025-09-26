@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>{{ campaign.name }}</h1>
+            <div>
+                <a href="{{ url_for('campaigns.edit_campaign', id=campaign.id) }}" class="btn btn-secondary">Editar</a>
+                <a href="{{ url_for('campaigns.list_campaigns') }}" class="btn btn-outline-primary">Voltar</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Descrição</h5>
+                <p class="card-text">{{ campaign.description }}</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <h5>Progresso da Arrecadação</h5>
+                        <div class="progress mb-3" style="height: 30px;">
+                            <div class="progress-bar {% if campaign.progress >= 100 %}bg-success{% else %}bg-primary{% endif %}" 
+                                 style="width: {{ campaign.progress }}%;">
+                                {{ "%.1f"|format(campaign.progress) }}%
+                            </div>
+                        </div>
+                        
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <div class="border rounded p-2">
+                                    <strong>Arrecadado</strong><br>
+                                    <span class="h5 text-success">R$ {{ "%.2f"|format(campaign.current_amount) }}</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded p-2">
+                                    <strong>Meta</strong><br>
+                                    <span class="h5 text-primary">R$ {{ "%.2f"|format(campaign.goal_amount) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5>Informações da Campanha</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Status:</span>
+                                <span class="badge {% if campaign.status == 'active' %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {{ campaign.status }}
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Data de Início:</span>
+                                <span>{{ campaign.start_date.strftime('%d/%m/%Y') }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Data de Término:</span>
+                                <span>{{ campaign.end_date.strftime('%d/%m/%Y') }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Criada em:</span>
+                                <span>{{ campaign.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

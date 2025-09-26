@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title text-center mb-0">Acessar Minhas Doações</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted text-center">
+                    Digite seu CPF/CNPJ e e-mail para acessar seu histórico de doações
+                </p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        {{ form.document.label(class="form-label") }}
+                        {{ form.document(class="form-control", placeholder="Digite seu CPF ou CNPJ") }}
+                        {% if form.document.errors %}
+                            <div class="text-danger">
+                                {% for error in form.document.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label") }}
+                        {{ form.email(class="form-control", placeholder="Digite o e-mail cadastrado") }}
+                        {% if form.email.errors %}
+                            <div class="text-danger">
+                                {% for error in form.email.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {{ form.submit(class="btn btn-primary w-100 btn-lg") }}
+                </form>
+
+                <div class="mt-4">
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading">Como funciona?</h6>
+                        <hr>
+                        <p class="mb-2">• Use o mesmo CPF/CNPJ e e-mail informados quando fez a doação</p>
+                        <p class="mb-2">• Você poderá visualizar todas as suas doações</p>
+                        <p class="mb-0">• E gerar recibos para declaração de imposto de renda</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                        ← Voltar para a Página Inicial
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
